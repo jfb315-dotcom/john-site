@@ -318,6 +318,35 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
   });
 });
+/* Back always returns to where you were: remember the spot before every jump within the page */
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    e.preventDefault();
+    history.replaceState({ y: window.scrollY }, '');
+    history.pushState({ anchor: id }, '', '#' + id);
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || {};
+    if (typeof st.y === 'number') window.scrollTo(0, st.y);
+    else if (st.anchor && document.getElementById(st.anchor)) document.getElementById(st.anchor).scrollIntoView();
+    else if (!location.hash) window.scrollTo(0, 0);
+  });
+  /* coming back from the calculator or the application: return to the same spot */
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem('jbScroll', String(window.scrollY)); } catch (err) {} });
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type === 'back_forward') {
+    var y = 0; try { y = +sessionStorage.getItem('jbScroll') || 0; } catch (err) {}
+    if (history.state && typeof history.state.y === 'number' && !location.hash) y = history.state.y;
+    if (y) window.addEventListener('load', function () { window.scrollTo(0, y); });
+  }
+})();
 document.querySelectorAll('[data-goal]').forEach(function (a) {
   a.addEventListener('click', function () {
     var g = document.querySelector('select[name=goal]'); if (g) g.value = a.getAttribute('data-goal');
