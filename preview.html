@@ -346,6 +346,11 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   targets.forEach(function (t) { io.observe(t); });
+  /* backup trigger: anything scrolled into view (or left hidden) gets shown */
+  function sweep() { var h = window.innerHeight; targets.forEach(function (t) { if (!t.classList.contains('in') && t.getBoundingClientRect().top < h * 0.95) t.classList.add('in'); }); }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(function () { ticking = false; sweep(); }, 120); } }, { passive: true });
+  window.addEventListener('load', sweep); setTimeout(sweep, 1500);
   /* safety: if anything is still hidden after the page is printed or jumped to, show it */
   window.addEventListener('beforeprint', function () { targets.forEach(function (t) { t.classList.add('in'); }); });
   window.addEventListener('hashchange', function () { targets.forEach(function (t) { var r = t.getBoundingClientRect(); if (r.top < innerHeight) t.classList.add('in'); }); });
@@ -358,6 +363,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     function step(ts) { if (!start) start = ts; var k = Math.min(1, (ts - start) / dur); k = 1 - Math.pow(1 - k, 3);
       el.textContent = before + (to * k).toFixed(dec) + after; if (k < 1) requestAnimationFrame(step); else el.textContent = final; }
     requestAnimationFrame(step);
+    setTimeout(function () { el.textContent = final; }, dur + 400); /* always lands on the real number */
   }
   var counters = [];
   Array.prototype.forEach.call(document.querySelectorAll('section strong'), function (el) {
@@ -372,9 +378,11 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     if (m) counters.push({ el: el, to: +m[1], dec: 0, before: 'average from ', after: ' Google reviews' });
   });
   var cio = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (!e.isIntersecting) return; var c = e.target._count; cio.unobserve(e.target); countUp(c.el, c.to, c.dec, c.before, c.after); });
+    entries.forEach(function (e) { if (!e.isIntersecting) return; var c = e.target._count; if (c.done) return; c.done = true; cio.unobserve(e.target); countUp(c.el, c.to, c.dec, c.before, c.after); });
   }, { threshold: 0.6 });
   counters.forEach(function (c) { c.el._count = c; cio.observe(c.el); });
+  function csweep() { var h = window.innerHeight; counters.forEach(function (c) { if (!c.done && c.el.getBoundingClientRect().top < h * 0.9) { c.done = true; cio.unobserve(c.el); countUp(c.el, c.to, c.dec, c.before, c.after); } }); }
+  window.addEventListener('scroll', function () { setTimeout(csweep, 150); }, { passive: true });
 })();
 /* Back always returns to where you were: remember the spot before every jump within the page */
 (function () {
