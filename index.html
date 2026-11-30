@@ -13,7 +13,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>.safe-top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#345A6B;z-index:80;pointer-events:none}body{padding-top:env(safe-area-inset-top,0px)}.fpill{top:calc(14px + env(safe-area-inset-top,0px))!important}@media (display-mode: standalone){body{padding-top:0!important}.safe-top{display:none!important}.site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}section,[id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}}</style>
+<style>.safe-top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#345A6B;z-index:80;pointer-events:none}body{padding-top:env(safe-area-inset-top,0px)}.fpill{top:calc(14px + env(safe-area-inset-top,0px))!important}@media (display-mode: standalone){body{padding-top:0!important}.safe-top{display:none!important}.site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}section,[id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}}html.app body{padding-top:0!important}html.app .safe-top{display:none!important}html.app .site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}html.app section,html.app [id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}</style>
+<script>if(window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('app');</script>
 <meta property="og:title" content="John Bischof | Senior Mortgage Lender, Cleveland TN | NMLS #165831">
 <meta property="og:description" content="Home loans in Cleveland, Tennessee with John Bischof of Home Mortgage Solutions, LLC: conventional, FHA, VA, USDA, jumbo, reverse mortgages and HELOCs. Equal Housing Opportunity.">
 <meta property="og:type" content="website">
@@ -25,7 +26,7 @@
 <meta name="twitter:image" content="https://john.hmsloan.com/assets/share-card.jpg">
 <link rel="canonical" href="https://john.hmsloan.com/">
 <style>
-html.anim .rv{opacity:0;transform:translateY(18px);filter:blur(3px);transition:opacity .5s ease,transform .5s ease,filter .5s ease;transition-delay:var(--d,0ms)}
+html.anim .rv{opacity:0;transform:translateY(28px);filter:blur(4px);transition:opacity .7s ease,transform .7s ease,filter .7s ease;transition-delay:var(--d,0ms)}
 html.anim .rv.in{opacity:1;transform:none;filter:none}
 .countnum{font-variant-numeric:tabular-nums}
 .fpill{position:fixed;top:14px;left:50%;z-index:60;display:flex;gap:2px;align-items:center;padding:6px;border-radius:999px;background:rgba(36,64,76,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);transform:translate(-50%,-150%);opacity:0;transition:transform .3s ease,opacity .3s ease;visibility:hidden}
@@ -466,10 +467,10 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   add(document.querySelectorAll('#agents > div > div'), 2);
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -22% 0px', threshold: 0.12 });
   targets.forEach(function (t) { io.observe(t); });
   /* backup trigger: anything scrolled into view (or left hidden) gets shown */
-  function sweep() { var h = window.innerHeight; targets.forEach(function (t) { if (!t.classList.contains('in') && t.getBoundingClientRect().top < h * 0.95) t.classList.add('in'); }); }
+  function sweep() { var h = window.innerHeight; targets.forEach(function (t) { if (!t.classList.contains('in') && t.getBoundingClientRect().top < h * 0.75) t.classList.add('in'); }); }
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(function () { ticking = false; sweep(); }, 120); } }, { passive: true });
   window.addEventListener('load', sweep); setTimeout(sweep, 1500);
