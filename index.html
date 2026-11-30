@@ -27,9 +27,50 @@
 html.anim .rv{opacity:0;transform:translateY(18px);filter:blur(3px);transition:opacity .5s ease,transform .5s ease,filter .5s ease;transition-delay:var(--d,0ms)}
 html.anim .rv.in{opacity:1;transform:none;filter:none}
 .countnum{font-variant-numeric:tabular-nums}
+.fpill{position:fixed;top:14px;left:50%;z-index:60;display:flex;gap:2px;align-items:center;padding:6px;border-radius:999px;background:rgba(36,64,76,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);transform:translate(-50%,-150%);opacity:0;transition:transform .3s ease,opacity .3s ease;visibility:hidden}
+.fpill.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.fpill a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;color:#FFFFFF;text-decoration:none;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;white-space:nowrap}
+.fpill a:hover,.fpill a.cur{background:rgba(255,255,255,.14)}
+.fpill a.ap{background:#E0DA82;color:#24404C;margin-left:4px;padding:0 18px}
+.fpill a.ap:hover{background:#ECE7A6}
+@media (max-width:899px){.fpill{display:none}}
+@media (prefers-reduced-motion:reduce){.fpill{transition:none}}
 </style>
 <meta name="google-site-verification" content="4lj58lJtqqfTzZ5jZmsjxhaD4Zc1eUHTOq2m8N9Vib8">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John Bischof", "jobTitle": "Senior Mortgage Lender", "url": "https://john.hmsloan.com/", "image": "https://john.hmsloan.com/assets/john-headshot.jpg", "telephone": "+1-423-505-9811", "email": "john@hmsloan.com", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "165831"}, "worksFor": {"@type": "FinancialService", "name": "Home Mortgage Solutions, LLC", "url": "https://www.hmsloan.com/", "telephone": "+1-423-339-8086", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "168687"}, "address": {"@type": "PostalAddress", "streetAddress": "31 Mouse Creek Road NW", "addressLocality": "Cleveland", "addressRegion": "TN", "postalCode": "37312", "addressCountry": "US"}, "openingHours": "Mo-Fr 09:00-17:00", "areaServed": "Tennessee"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John Bischof", "jobTitle": "Senior Mortgage Lender", "url": "https://john.hmsloan.com/", "image": "https://john.hmsloan.com/assets/john-headshot.jpg", "telephone": "+1-423-505-9811", "email": "john@hmsloan.com", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "165831"}, "worksFor": {"@type": "FinancialService", "name": "Home Mortgage Solutions, LLC", "url": "https://www.hmsloan.com/", "telephone": "+1-423-339-8086", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "168687"}, "address": {"@type": "PostalAddress", "streetAddress": "31 Mouse Creek Road NW", "addressLocality": "Cleveland", "addressRegion": "TN", "postalCode": "37312", "addressCountry": "US"}, "openingHours": "Mo-Fr 09:00-17:00", "areaServed": "Tennessee"}}</script><style>
+.mtoggle{display:none}
+@media (max-width:640px){
+  /* quote form tucked behind a button */
+  #quote.qc form, #quote.qc .qnote{display:none!important}
+  .qopen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:22px;border:0;border-radius:999px;background:#E0DA82;color:#24404C;font-family:Poppins,sans-serif;font-weight:700;font-size:18px;cursor:pointer}
+  #quote:not(.qc) .qopen{display:none}
+  /* loan programs as compact tiles */
+  .loan-card{padding:14px 14px 12px!important;min-height:0}
+  .loan-card p,.loan-card .loan-cta{display:none!important}
+  .loan-card h3{font-size:15.5px!important;margin:0!important;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+  .loan-card h3::after{content:"\2192";color:#345A6B;flex:0 0 auto}
+  /* agents behind one bar */
+  .mtoggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:0 20px;border:0;background:#EAF0F2;color:#24404C;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;text-align:left;cursor:pointer}
+  .mtoggle::after{content:"\203A";font-size:24px;transition:transform .2s}
+  .mtoggle[aria-expanded="true"]::after{transform:rotate(90deg)}
+  #agents.ac > div{display:none!important}
+  #agents > div{padding-top:8px!important}
+  /* About: first paragraph, then Read more */
+  #about.clip .more-p{display:none}
+  /* reviews: about 4 lines each */
+  .rev-card blockquote.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  /* How it works: tighter */
+  #how > div{padding-top:44px!important;padding-bottom:44px!important}
+  #how h2{margin-bottom:18px!important}
+  #how h2 + div{gap:16px!important}
+  #how h2 + div > div > span{width:36px!important;height:36px!important;font-size:16px!important}
+  #how h3{font-size:17px!important;margin:2px 0 3px!important}
+  #how h3 + p{font-size:14.5px!important;line-height:1.45!important}
+}
+.readmore{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;background:none;color:#345A6B;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:641px){.readmore{display:none}}
+</style>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#24404C}
@@ -318,6 +359,11 @@ a{color:#E0DA82}a:hover{color:#F2EEB8}
 <a class="mbar-apply" href="https://johnbischof.zipforhome.com/LoanApplication/Contact?IsStart=Y" style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:12px;text-decoration:none;font-family:Poppins,sans-serif;font-weight:600;font-size:13px;background:#E0DA82;color:#24404C;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Apply</a>
 </nav>
 </div>
+<nav class="fpill" id="fpill" aria-label="Jump to a section">
+<a href="#programs">Loans</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#agents">Agents</a>
+<a href="https://jfb315-dotcom.github.io/HMSCAL/?lo=jb">Calculator</a>
+<a class="ap" href="https://johnbischof.zipforhome.com/LoanApplication/Contact?IsStart=Y">Apply</a>
+</nav>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -327,6 +373,73 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
   });
 });
+/* Phone: shorten the page. Everything stays one tap away. */
+(function () {
+  var phone = window.matchMedia('(max-width: 640px)');
+  if (!phone.matches) return;
+  /* quote form behind a button */
+  var q = document.getElementById('quote');
+  if (q && q.querySelector('form')) {
+    var note = Array.prototype.find.call(q.querySelectorAll('p'), function (p) { return /Ranges are fine/.test(p.textContent); });
+    if (note) note.classList.add('qnote');
+    var anchor = note ? note.previousElementSibling || note : q.querySelector('h2');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'qopen'; b.textContent = 'Get my free quote';
+    (note || q.querySelector('h2')).insertAdjacentElement(note ? 'beforebegin' : 'afterend', b);
+    q.classList.add('qc');
+    var open = function (focus) { q.classList.remove('qc'); if (focus) { var n = q.querySelector('input[name=name]') || q.querySelector('input'); if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 350); } };
+    b.addEventListener('click', function () { open(true); q.querySelector('form').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#quote"]'); if (a) open(false); }, true);
+  }
+  /* agents behind one bar */
+  var ag = document.getElementById('agents');
+  if (ag) {
+    var t = document.createElement('button'); t.type = 'button'; t.className = 'mtoggle'; t.setAttribute('aria-expanded', 'false');
+    t.textContent = 'Real estate agents: share my page'; ag.insertBefore(t, ag.firstChild); ag.classList.add('ac');
+    t.addEventListener('click', function () { var on = ag.classList.toggle('ac'); t.setAttribute('aria-expanded', on ? 'false' : 'true'); });
+  }
+  /* About: first paragraph + Read more */
+  var about = document.getElementById('about');
+  if (about) {
+    var ps = about.querySelectorAll('div > div:last-child > p');
+    if (ps.length > 1) {
+      for (var i = 1; i < ps.length; i++) ps[i].classList.add('more-p');
+      about.classList.add('clip');
+      var r = document.createElement('button'); r.type = 'button'; r.className = 'readmore'; r.textContent = 'Read more';
+      ps[0].insertAdjacentElement('afterend', r);
+      r.addEventListener('click', function () { about.classList.remove('clip'); r.remove(); });
+    }
+  }
+  /* reviews: clamp long ones */
+  Array.prototype.forEach.call(document.querySelectorAll('.rev-card blockquote'), function (bq) {
+    bq.classList.add('clamp');
+    if (bq.scrollHeight - bq.clientHeight > 4) {
+      var m = document.createElement('button'); m.type = 'button'; m.className = 'readmore'; m.textContent = 'Read more';
+      bq.insertAdjacentElement('afterend', m);
+      m.addEventListener('click', function () { bq.classList.remove('clamp'); m.remove(); });
+    } else bq.classList.remove('clamp');
+  });
+})();
+/* Floating section pill (computers only): appears after the first screen, hides while scrolling down, returns on scroll up */
+(function () {
+  var pill = document.getElementById('fpill'); if (!pill) return;
+  var lastY = window.scrollY, shown = false;
+  function set(v) { if (v === shown) return; shown = v; pill.classList.toggle('show', v); if (v) pill.removeAttribute('inert'); else pill.setAttribute('inert', ''); }
+  set(false); pill.setAttribute('inert', '');
+  var links = Array.prototype.slice.call(pill.querySelectorAll('a[href^="#"]'));
+  function current() {
+    var mid = window.innerHeight * 0.35, best = null;
+    links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top <= mid) best = a; });
+    links.forEach(function (a) { a.classList.toggle('cur', a === best); });
+  }
+  function onScroll() {
+    var y = window.scrollY, past = y > window.innerHeight * 0.85;
+    if (!past) set(false); else if (y < lastY - 4) set(true); else if (y > lastY + 4) set(false);
+    lastY = y; current();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  pill.addEventListener('focusin', function () { set(true); });
+  pill.addEventListener('click', function () { setTimeout(function () { set(true); }, 50); });
+})();
 /* Scroll polish: gentle fade-up of sections below the top, and count-up of the trust numbers. Off when the phone asks for reduced motion. */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -358,12 +471,12 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   /* count-up numbers */
   function countUp(el, to, dec, before, after) {
     var final = before + to.toFixed(dec) + after; el.setAttribute('aria-label', final); el.classList.add('countnum');
-    var start = null, dur = 1100;
+    var start = null, dur = 3200;
     el.textContent = before + (0).toFixed(dec) + after;
     function step(ts) { if (!start) start = ts; var k = Math.min(1, (ts - start) / dur); k = 1 - Math.pow(1 - k, 3);
       el.textContent = before + (to * k).toFixed(dec) + after; if (k < 1) requestAnimationFrame(step); else el.textContent = final; }
-    requestAnimationFrame(step);
-    setTimeout(function () { el.textContent = final; }, dur + 400); /* always lands on the real number */
+    setTimeout(function () { requestAnimationFrame(step); }, 250);
+    setTimeout(function () { el.textContent = final; }, dur + 900); /* always lands on the real number */
   }
   var counters = [];
   Array.prototype.forEach.call(document.querySelectorAll('section strong'), function (el) {
