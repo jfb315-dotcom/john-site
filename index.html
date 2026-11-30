@@ -583,7 +583,15 @@ document.querySelectorAll('form[action*="formspree.io"]').forEach(function (f) {
         var g = document.createElement('a'); g.className = 'sgo'; g.href = 'https://johnbischof.zipforhome.com/LoanApplication/Contact?IsStart=Y'; g.textContent = 'Start my application now';
         d.appendChild(h); d.appendChild(p1); d.appendChild(p3); d.appendChild(g); d.appendChild(p2);
         document.querySelectorAll('.qopen').forEach(function (x) { x.hidden = true; x.style.display = 'none'; });
-        f.replaceWith(d); d.focus();
+        f.replaceWith(d); d.focus({ preventScroll: true });
+        /* bring the whole message into view below anything pinned at the top (app header, floating menu) */
+        var off = 16;
+        document.querySelectorAll('.site-head, .fpill').forEach(function (el) {
+          var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+          if ((cs.position === 'sticky' || cs.position === 'fixed') && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.1 && r.top < 80 && r.bottom > 0) off = Math.max(off, r.bottom + 16);
+        });
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, d.getBoundingClientRect().top + window.pageYOffset - off), behavior: reduce ? 'auto' : 'smooth' });
       })
       .catch(function () {
         if (b) { b.disabled = false; b.textContent = label; }
