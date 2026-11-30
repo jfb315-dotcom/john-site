@@ -23,6 +23,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://john.hmsloan.com/assets/share-card.jpg">
 <link rel="canonical" href="https://john.hmsloan.com/">
+<style>
+html.anim .rv{opacity:0;transform:translateY(18px);filter:blur(3px);transition:opacity .5s ease,transform .5s ease,filter .5s ease;transition-delay:var(--d,0ms)}
+html.anim .rv.in{opacity:1;transform:none;filter:none}
+.countnum{font-variant-numeric:tabular-nums}
+</style>
 <meta name="google-site-verification" content="4lj58lJtqqfTzZ5jZmsjxhaD4Zc1eUHTOq2m8N9Vib8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "John Bischof", "jobTitle": "Senior Mortgage Lender", "url": "https://john.hmsloan.com/", "image": "https://john.hmsloan.com/assets/john-headshot.jpg", "telephone": "+1-423-505-9811", "email": "john@hmsloan.com", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "165831"}, "worksFor": {"@type": "FinancialService", "name": "Home Mortgage Solutions, LLC", "url": "https://www.hmsloan.com/", "telephone": "+1-423-339-8086", "identifier": {"@type": "PropertyValue", "propertyID": "NMLS", "value": "168687"}, "address": {"@type": "PostalAddress", "streetAddress": "31 Mouse Creek Road NW", "addressLocality": "Cleveland", "addressRegion": "TN", "postalCode": "37312", "addressCountry": "US"}, "openingHours": "Mo-Fr 09:00-17:00", "areaServed": "Tennessee"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -322,6 +327,63 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
   });
 });
+/* Scroll polish: gentle fade-up of sections below the top, and count-up of the trust numbers. Off when the phone asks for reduced motion. */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/[?&]motion=force/.test(location.search)) reduce = false; /* test switch */
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement; root.classList.add('anim');
+  var targets = [];
+  function add(list, stagger) { Array.prototype.forEach.call(list, function (el, i) { el.classList.add('rv'); if (stagger) el.style.setProperty('--d', (i % stagger) * 70 + 'ms'); targets.push(el); }); }
+  add(document.querySelectorAll('#about > div > div'), 2);
+  add(document.querySelectorAll('#programs h2, #programs h2 + p'), 0);
+  add(document.querySelectorAll('.loan-card'), 3);
+  add(document.querySelectorAll('#how h2, #how h2 + div > div'), 3);
+  add(document.querySelectorAll('#quote form'), 0);
+  add(document.querySelectorAll('.rev-card'), 3);
+  add(document.querySelectorAll('#agents > div > div'), 2);
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  targets.forEach(function (t) { io.observe(t); });
+  /* backup trigger: anything scrolled into view (or left hidden) gets shown */
+  function sweep() { var h = window.innerHeight; targets.forEach(function (t) { if (!t.classList.contains('in') && t.getBoundingClientRect().top < h * 0.95) t.classList.add('in'); }); }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(function () { ticking = false; sweep(); }, 120); } }, { passive: true });
+  window.addEventListener('load', sweep); setTimeout(sweep, 1500);
+  /* safety: if anything is still hidden after the page is printed or jumped to, show it */
+  window.addEventListener('beforeprint', function () { targets.forEach(function (t) { t.classList.add('in'); }); });
+  window.addEventListener('hashchange', function () { targets.forEach(function (t) { var r = t.getBoundingClientRect(); if (r.top < innerHeight) t.classList.add('in'); }); });
+
+  /* count-up numbers */
+  function countUp(el, to, dec, before, after) {
+    var final = before + to.toFixed(dec) + after; el.setAttribute('aria-label', final); el.classList.add('countnum');
+    var start = null, dur = 1100;
+    el.textContent = before + (0).toFixed(dec) + after;
+    function step(ts) { if (!start) start = ts; var k = Math.min(1, (ts - start) / dur); k = 1 - Math.pow(1 - k, 3);
+      el.textContent = before + (to * k).toFixed(dec) + after; if (k < 1) requestAnimationFrame(step); else el.textContent = final; }
+    requestAnimationFrame(step);
+    setTimeout(function () { el.textContent = final; }, dur + 400); /* always lands on the real number */
+  }
+  var counters = [];
+  Array.prototype.forEach.call(document.querySelectorAll('section strong'), function (el) {
+    var m = el.textContent.trim().match(/^(\d+(?:\.\d)?)(\+| ★)?$/);
+    if (!m || m[1] === '1996') return;
+    counters.push({ el: el, to: parseFloat(m[1]), dec: (m[1].split('.')[1] || '').length, before: '', after: m[2] || '' });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#reviews span'), function (el) {
+    var t = el.textContent.trim();
+    if (t === '5.0') counters.push({ el: el, to: 5, dec: 1, before: '', after: '' });
+    var m = t.match(/^average from (\d+) Google reviews$/);
+    if (m) counters.push({ el: el, to: +m[1], dec: 0, before: 'average from ', after: ' Google reviews' });
+  });
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (!e.isIntersecting) return; var c = e.target._count; if (c.done) return; c.done = true; cio.unobserve(e.target); countUp(c.el, c.to, c.dec, c.before, c.after); });
+  }, { threshold: 0.6 });
+  counters.forEach(function (c) { c.el._count = c; cio.observe(c.el); });
+  function csweep() { var h = window.innerHeight; counters.forEach(function (c) { if (!c.done && c.el.getBoundingClientRect().top < h * 0.9) { c.done = true; cio.unobserve(c.el); countUp(c.el, c.to, c.dec, c.before, c.after); } }); }
+  window.addEventListener('scroll', function () { setTimeout(csweep, 150); }, { passive: true });
+})();
 /* Back always returns to where you were: remember the spot before every jump within the page */
 (function () {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
