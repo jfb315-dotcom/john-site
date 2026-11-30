@@ -331,6 +331,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
 /* Scroll polish: gentle fade-up of sections below the top, and count-up of the trust numbers. Off when the phone asks for reduced motion. */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/[?&]motion=force/.test(location.search)) reduce = false; /* test switch */
   if (reduce || !('IntersectionObserver' in window)) return;
   var root = document.documentElement; root.classList.add('anim');
   var targets = [];
