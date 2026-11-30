@@ -31,7 +31,7 @@
 body{margin:0;background:#F5F5F5}
 a{color:#345A6B}a:hover{color:#24404C}
 </style>
-</head>
+<script>window.CELL=['423','505','9811'].join('-');window.CELL_T='+1'+['423','505','9811'].join('');</script></head>
 <body>
 <div class="safe-top" aria-hidden="true"></div>
 <div style="font-family:'Source Sans 3',sans-serif;color:#2E3A40;background:#F5F5F5">
@@ -89,7 +89,7 @@ a{color:#345A6B}a:hover{color:#24404C}
 <p style="margin:0 0 16px">We may update this policy from time to time. The effective date at the top shows when it last changed.</p>
 
 <h2 style="margin:36px 0 10px;font-family:Poppins,sans-serif;font-weight:600;font-size:24px;color:#24404C">Contact us</h2>
-<p style="margin:0">John Bischof · <a href="tel:+14235059811">423-505-9811</a> · <a href="mailto:john@hmsloan.com">john@hmsloan.com</a><br>Home Mortgage Solutions, LLC · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Home+Mortgage+Solutions+LLC,+31+Mouse+Creek+Rd+NW,+Cleveland,+TN+37312&amp;destination_place_id=ChIJXSkHWTkpXogRoGsXeG-dumQ" target="_blank" rel="noopener" title="Get directions">31 Mouse Creek Road NW, Cleveland, TN 37312</a> · Office <a href="tel:+14233398086,2">423-339-8086 ext. 2</a></p>
+<p style="margin:0">John Bischof · <a href="#" data-ph="tel"><span data-ph="num">my cell</span></a> · <a href="mailto:john@hmsloan.com">john@hmsloan.com</a><br>Home Mortgage Solutions, LLC · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Home+Mortgage+Solutions+LLC,+31+Mouse+Creek+Rd+NW,+Cleveland,+TN+37312&amp;destination_place_id=ChIJXSkHWTkpXogRoGsXeG-dumQ" target="_blank" rel="noopener" title="Get directions">31 Mouse Creek Road NW, Cleveland, TN 37312</a> · Office <a href="tel:+14233398086,2">423-339-8086 ext. 2</a></p>
 </main>
 
 <footer style="background:#24404C;color:#D5DEE2;font-size:14px;line-height:1.65">
@@ -99,5 +99,5 @@ a{color:#345A6B}a:hover{color:#24404C}
 </div>
 </footer>
 </div>
-</body>
+<script>document.querySelectorAll('[data-ph]').forEach(function(e){var k=e.getAttribute('data-ph');if(k==='tel')e.href='tel:'+CELL_T;else if(k==='sms')e.href='sms:'+CELL_T;else e.textContent=CELL;});</script></body>
 </html>
