@@ -563,7 +563,13 @@ document.querySelectorAll('form[action*="formspree.io"]').forEach(function (f) {
     var b = f.querySelector('[type=submit]'), label = b ? b.textContent : '';
     var old = f.querySelector('.form-err'); if (old) old.remove();
     if (b) { b.disabled = true; b.textContent = 'Sending...'; }
-    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+    var fd = new FormData(f);
+    var nm = (fd.get('name') || '').toString().trim();
+    var gl = f.querySelector('select[name=goal]'); gl = gl && gl.selectedIndex > 0 ? gl.options[gl.selectedIndex].text : '';
+    var pf = (fd.get('contact_pref') || '').toString();
+    var pg = (fd.get('program') || '').toString();
+    fd.set('_subject', ['New question: ' + (nm || 'website visitor'), pg || gl, pf ? 'prefers ' + pf : ''].filter(Boolean).join(' \u00b7 '));
+    fetch(f.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(); return r; })
       .then(function () {
         var pref = (f.querySelector('input[name=contact_pref]:checked') || {}).value || '';
