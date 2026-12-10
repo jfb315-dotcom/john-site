@@ -13,7 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style>.safe-top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#345A6B;z-index:80;pointer-events:none}body{padding-top:env(safe-area-inset-top,0px)}.fpill{top:calc(14px + env(safe-area-inset-top,0px))!important}@media (display-mode: standalone){body{padding-top:0!important}.safe-top{display:none!important}.site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}section,[id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}}html.app body{padding-top:0!important}html.app .safe-top{display:none!important}html.app .site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}html.app section,html.app [id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}</style>
+<style>.safe-top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#345A6B;z-index:80;pointer-events:none}body{padding-top:env(safe-area-inset-top,0px)}.fpill{top:calc(14px + env(safe-area-inset-top,0px))!important}@media (display-mode: standalone){body{padding-top:0!important}.safe-top{display:none!important}.site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}section,[id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}}html.app body{padding-top:0!important}html.app .safe-top{display:none!important}html.app .site-head{position:sticky;top:0;z-index:70;padding-top:env(safe-area-inset-top,0px)}html.app section,html.app [id]{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}/* 10 program tiles: two even rows of 5 on wide screens */
+@media (min-width:1100px){.loan-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}.loan-card{padding:22px!important}}
+</style>
 <script>if(window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('app');</script>
 <meta property="og:title" content="John Bischof | Senior Mortgage Lender, Cleveland TN | NMLS #165831">
 <meta property="og:description" content="Home loans in Cleveland, Tennessee with John Bischof of Home Mortgage Solutions, LLC: conventional, FHA, VA, USDA, THDA, jumbo, reverse mortgages and HELOCs. Equal Housing Opportunity.">
@@ -231,10 +233,17 @@ a{color:#E0DA82}a:hover{color:#F2EEB8}
 <span class="loan-cta" style="display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#345A6B">Apply or ask a question →</span>
 </a>
 
-<a href="#quote" class="loan-card" data-goal="Buy a home" data-program="Non-QM &amp; hard money" aria-label="Non-QM &amp; hard money: apply or ask a question" style="display:block;text-decoration:none;color:inherit;background:#FFFFFF;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(36,64,76,.08)">
+<a href="#quote" class="loan-card" data-goal="Buy a home" data-program="Non-QM" aria-label="Non-QM: apply or ask a question" style="display:block;text-decoration:none;color:inherit;background:#FFFFFF;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(36,64,76,.08)">
 <span class="loan-ico" style="display:inline-flex;width:44px;height:44px;border-radius:12px;background:#345A6B;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0DA82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M6 10v9h12v-9"></path></svg></span>
-<h3 style="margin:14px 0 6px;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;color:#24404C">Non-QM &amp; hard money</h3>
-<p style="margin:0;font-size:16px;line-height:1.5;color:#546E7A">Self-employed, bank-statement and investor loans.</p>
+<h3 style="margin:14px 0 6px;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;color:#24404C">Non-QM</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#546E7A">Self-employed, bank-statement and investor loans when a standard loan doesn't fit.</p>
+<span class="loan-cta" style="display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#345A6B">Apply or ask a question →</span>
+</a>
+
+<a href="#quote" class="loan-card" data-goal="Buy a home" data-program="Hard money" aria-label="Hard money: apply or ask a question" style="display:block;text-decoration:none;color:inherit;background:#FFFFFF;border-radius:18px;padding:26px;box-shadow:0 6px 20px rgba(36,64,76,.08)">
+<span class="loan-ico" style="display:inline-flex;width:44px;height:44px;border-radius:12px;background:#345A6B;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0DA82" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M6 10v9h12v-9"></path></svg></span>
+<h3 style="margin:14px 0 6px;font-family:Poppins,sans-serif;font-weight:600;font-size:20px;color:#24404C">Hard money</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#546E7A">Short-term, asset-based loans for investors, flips and quick closings.</p>
 <span class="loan-cta" style="display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#345A6B">Apply or ask a question →</span>
 </a>
 
