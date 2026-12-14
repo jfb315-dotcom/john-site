@@ -514,7 +514,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   var counters = [];
   Array.prototype.forEach.call(document.querySelectorAll('section strong'), function (el) {
     var m = el.textContent.trim().match(/^(\d+(?:\.\d)?)(\+| ★)?$/);
-    if (!m || m[1] === '1996' || m[2] === ' ★') return; /* ratings never count up: a passing 4.9 reads as a lower rating */
+    if (!m || /^(19|20)\d\d$/.test(m[1]) || m[2] === ' ★') return; /* ratings never count up: a passing 4.9 reads as a lower rating */
     counters.push({ el: el, to: parseFloat(m[1]), dec: (m[1].split('.')[1] || '').length, before: '', after: m[2] || '' });
   });
   Array.prototype.forEach.call(document.querySelectorAll('#reviews span'), function (el) {
